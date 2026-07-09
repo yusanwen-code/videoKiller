@@ -5,13 +5,9 @@
 
 package matcher
 
-import (
-	"github.com/google/wire"
-	"video-deduper/internal/interfaces"
-)
+import "github.com/google/wire"
 
 // MatcherProviderSet 匹配模块Provider集合
 var MatcherProviderSet = wire.NewSet(
 	NewMatcher,
-	wire.Bind(new(interfaces.Matcher), new(*matcher)),
 )

@@ -8,8 +8,8 @@ import (
 	"video-deduper/internal/models"
 )
 
-// FindDuplicates 查找重复视频
-func (m *matcher) FindDuplicates(ctx context.Context, videos []*models.Video, fingerprints []*models.VideoFingerprint) ([]*models.DuplicateGroup, error) {
+// FindDuplicates 查找重复视频，返回分组列表及每个分组包含的视频ID列表
+func (m *matcher) FindDuplicates(ctx context.Context, videos []*models.Video, fingerprints []*models.VideoFingerprint) ([]*models.DuplicateGroup, [][]int64, error) {
 	fpsByVideo := make(map[int64][]*models.VideoFingerprint)
 	for _, fp := range fingerprints {
 		fpsByVideo[fp.VideoID] = append(fpsByVideo[fp.VideoID], fp)
@@ -33,5 +33,6 @@ func (m *matcher) FindDuplicates(ctx context.Context, videos []*models.Video, fi
 		}
 	}
 
-	return clusterGroups(videos, similarityMatrix, 0.8), nil
+	groups, members := clusterGroups(videos, similarityMatrix, 0.8)
+	return groups, members, nil
 }

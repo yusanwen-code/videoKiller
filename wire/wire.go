@@ -19,8 +19,6 @@ import (
 // InitializeApp 构建完整的App实例（Wire入口）
 func InitializeApp() (*api.App, error) {
 	wire.Build(
-		storage.InitDB,
-
 		scanner.ScannerProviderSet,
 		fingerprint.FingerprintProviderSet,
 		matcher.MatcherProviderSet,

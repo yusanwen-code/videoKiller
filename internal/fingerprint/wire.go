@@ -5,13 +5,9 @@
 
 package fingerprint
 
-import (
-	"github.com/google/wire"
-	"video-deduper/internal/interfaces"
-)
+import "github.com/google/wire"
 
 // FingerprintProviderSet 指纹模块Provider集合
 var FingerprintProviderSet = wire.NewSet(
 	NewGenerator,
-	wire.Bind(new(interfaces.FingerprintGenerator), new(*generator)),
 )

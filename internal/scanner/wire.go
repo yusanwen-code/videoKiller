@@ -5,13 +5,9 @@
 
 package scanner
 
-import (
-	"github.com/google/wire"
-	"video-deduper/internal/interfaces"
-)
+import "github.com/google/wire"
 
 // ScannerProviderSet 扫描模块Provider集合
 var ScannerProviderSet = wire.NewSet(
 	NewScanner,
-	wire.Bind(new(interfaces.Scanner), new(*scanner)),
 )

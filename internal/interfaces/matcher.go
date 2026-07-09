@@ -10,6 +10,6 @@ import (
 
 // Matcher 重复检测接口
 type Matcher interface {
-	FindDuplicates(ctx context.Context, videos []*models.Video, fingerprints []*models.VideoFingerprint) ([]*models.DuplicateGroup, error)
+	FindDuplicates(ctx context.Context, videos []*models.Video, fingerprints []*models.VideoFingerprint) (groups []*models.DuplicateGroup, members [][]int64, err error)
 	CalculateSimilarity(fp1, fp2 []*models.VideoFingerprint) float64
 }

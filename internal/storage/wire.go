@@ -5,10 +5,7 @@
 
 package storage
 
-import (
-	"github.com/google/wire"
-	"video-deduper/internal/interfaces"
-)
+import "github.com/google/wire"
 
 // StorageProviderSet 存储模块Provider集合
 var StorageProviderSet = wire.NewSet(
@@ -17,9 +14,4 @@ var StorageProviderSet = wire.NewSet(
 	NewFingerprintRepository,
 	NewDuplicateGroupRepository,
 	NewDuplicateGroupItemRepository,
-
-	wire.Bind(new(interfaces.VideoRepository), new(*videoRepository)),
-	wire.Bind(new(interfaces.FingerprintRepository), new(*fingerprintRepository)),
-	wire.Bind(new(interfaces.DuplicateGroupRepository), new(*duplicateGroupRepository)),
-	wire.Bind(new(interfaces.DuplicateGroupItemRepository), new(*duplicateGroupItemRepository)),
 )

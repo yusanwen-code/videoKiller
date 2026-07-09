@@ -8,7 +8,7 @@ import (
 )
 
 // clusterGroups 根据相似度矩阵将视频聚类为重复分组
-func clusterGroups(videos []*models.Video, similarityMatrix map[[2]int64]float64, threshold float64) []*models.DuplicateGroup {
+func clusterGroups(videos []*models.Video, similarityMatrix map[[2]int64]float64, threshold float64) ([]*models.DuplicateGroup, [][]int64) {
 	parent := make(map[int64]int64)
 	for _, v := range videos {
 		parent[v.ID] = v.ID
@@ -41,20 +41,27 @@ func clusterGroups(videos []*models.Video, similarityMatrix map[[2]int64]float64
 	}
 
 	var result []*models.DuplicateGroup
-	for _, members := range groups {
-		if len(members) < 2 {
+	var members [][]int64
+	for _, membersVideos := range groups {
+		if len(membersVideos) < 2 {
 			continue
 		}
 		var totalSize int64
-		for _, v := range members {
+		for _, v := range membersVideos {
 			totalSize += v.FileSize
 		}
 		result = append(result, &models.DuplicateGroup{
-			VideoCount: len(members),
+			VideoCount: len(membersVideos),
 			TotalSize:  totalSize,
 			Similarity: 0.99,
 			Status:     "pending",
 		})
+
+		ids := make([]int64, 0, len(membersVideos))
+		for _, v := range membersVideos {
+			ids = append(ids, v.ID)
+		}
+		members = append(members, ids)
 	}
-	return result
+	return result, members
 }

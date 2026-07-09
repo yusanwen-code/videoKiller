@@ -5,13 +5,9 @@
 
 package recommender
 
-import (
-	"github.com/google/wire"
-	"video-deduper/internal/interfaces"
-)
+import "github.com/google/wire"
 
 // RecommenderProviderSet 推荐模块Provider集合
 var RecommenderProviderSet = wire.NewSet(
 	NewRecommender,
-	wire.Bind(new(interfaces.Recommender), new(*recommender)),
 )
