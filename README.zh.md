@@ -26,9 +26,19 @@
 | ORM / 数据库 | GORM + SQLite |
 | 代码生成 | GORM-Gen |
 
-## 构建
+## 环境要求
 
-确保已安装 Go、Node.js 和 npm。
+- [Go](https://go.dev/dl/) 1.22+
+- [Node.js](https://nodejs.org/) + npm
+- [ffmpeg](https://ffmpeg.org/download.html) / ffprobe — 用于提取视频元数据、抽帧、生成缩略图
+
+在 macOS 上可用 Homebrew 安装：
+
+```bash
+brew install ffmpeg
+```
+
+## 构建
 
 ```bash
 # 完整生产构建（前端 + Go 二进制）

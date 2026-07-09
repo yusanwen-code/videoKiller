@@ -26,9 +26,19 @@ A smart desktop tool for finding and cleaning up duplicate videos. Built with Go
 | ORM / DB | GORM + SQLite |
 | Code generation | GORM-Gen |
 
-## Build
+## Requirements
 
-Make sure you have Go, Node.js, and npm installed.
+- [Go](https://go.dev/dl/) 1.22+
+- [Node.js](https://nodejs.org/) + npm
+- [ffmpeg](https://ffmpeg.org/download.html) / ffprobe — used for video metadata extraction, frame extraction, and thumbnail generation
+
+On macOS you can install ffmpeg with Homebrew:
+
+```bash
+brew install ffmpeg
+```
+
+## Build
 
 ```bash
 # Full production build (frontend + Go binary)
