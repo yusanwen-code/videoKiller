@@ -1,3 +1,5 @@
+[English](README.md) | [中文](README.zh.md)
+
 # 智能视频去重工具（Video Deduper）
 
 一款用于查找并清理重复视频的桌面工具。基于 Go + Wails v3 + React + TypeScript + SQLite 构建。

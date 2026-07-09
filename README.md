@@ -1,3 +1,5 @@
+[English](README.md) | [中文](README.zh.md)
+
 # Video Deduper
 
 A smart desktop tool for finding and cleaning up duplicate videos. Built with Go + Wails v3 + React + TypeScript + SQLite.

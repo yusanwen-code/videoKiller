@@ -9,7 +9,7 @@ import type {
 } from '@/types/models'
 
 export class WailsAppApi implements AppApi {
-  private get app(): AppApi {
+  private get app(): any {
     const app = window.go?.app?.App
     if (!app) {
       throw new Error('Wails Go binding not available. Are you running inside Wails?')
@@ -18,74 +18,74 @@ export class WailsAppApi implements AppApi {
   }
 
   async selectDirectory(): Promise<string> {
-    return this.app.selectDirectory()
+    return this.app.SelectDirectory()
   }
 
   async startScan(path: string, recursive: boolean): Promise<void> {
-    return this.app.startScan(path, recursive)
+    return this.app.StartScan(path, recursive)
   }
 
   async cancelScan(): Promise<void> {
-    return this.app.cancelScan()
+    return this.app.CancelScan()
   }
 
   async getScanHistory(): Promise<ScanRecord[]> {
-    return this.app.getScanHistory()
+    return this.app.GetScanHistory()
   }
 
   async findDuplicates(): Promise<void> {
-    return this.app.findDuplicates()
+    return this.app.FindDuplicates()
   }
 
   async getDuplicateGroups(): Promise<DuplicateGroupDTO[]> {
-    return this.app.getDuplicateGroups()
+    return this.app.GetDuplicateGroups()
   }
 
   async getDuplicateGroupDetail(groupID: number): Promise<DuplicateGroupDTO> {
-    return this.app.getDuplicateGroupDetail(groupID)
+    return this.app.GetDuplicateGroupDetail(groupID)
   }
 
   async generateRecommendations(): Promise<void> {
-    return this.app.generateRecommendations()
+    return this.app.GenerateRecommendations()
   }
 
   async getRecommendedDeletions(): Promise<DeleteRecommendationDTO[]> {
-    return this.app.getRecommendedDeletions()
+    return this.app.GetRecommendedDeletions()
   }
 
   async deleteVideos(videoIDs: number[]): Promise<DeleteResult> {
-    return this.app.deleteVideos(videoIDs)
+    return this.app.DeleteVideos(videoIDs)
   }
 
   async restoreVideos(videoIDs: number[]): Promise<void> {
-    return this.app.restoreVideos(videoIDs)
+    return this.app.RestoreVideos(videoIDs)
   }
 
   async emptyTrash(): Promise<void> {
-    return this.app.emptyTrash()
+    return this.app.EmptyTrash()
   }
 
   async getStorageStats(): Promise<StorageStats> {
-    return this.app.getStorageStats()
+    return this.app.GetStorageStats()
   }
 
   async getTotalSpaceSaved(): Promise<number> {
-    return this.app.getTotalSpaceSaved()
+    return this.app.GetTotalSpaceSaved()
   }
 
   async getSettings(): Promise<Settings> {
-    return this.app.getSettings()
+    return this.app.GetSettings()
   }
 
   async saveSettings(settings: Settings): Promise<void> {
-    return this.app.saveSettings(settings)
+    return this.app.SaveSettings(settings)
   }
 
   async getVideoThumbnail(videoID: number, timestamp: number): Promise<string> {
-    return this.app.getVideoThumbnail(videoID, timestamp)
+    return this.app.GetVideoThumbnail(videoID, timestamp)
   }
 
   async openVideoInFolder(filePath: string): Promise<void> {
-    return this.app.openVideoInFolder(filePath)
+    return this.app.OpenVideoInFolder(filePath)
   }
 }
