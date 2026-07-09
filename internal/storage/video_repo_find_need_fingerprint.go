@@ -8,11 +8,11 @@ import (
 	"video-deduper/internal/models"
 )
 
-// FindNeedFingerprint 查找需要生成指纹的视频（暂无指纹记录）
+// FindNeedFingerprint 查找需要生成指纹的活跃视频（暂无指纹记录）
 func (r *videoRepository) FindNeedFingerprint(ctx context.Context, limit int) ([]*models.Video, error) {
 	var videos []*models.Video
 	err := r.db.WithContext(ctx).
-		Where("id NOT IN (SELECT DISTINCT video_id FROM video_fingerprints)").
+		Where("status = ? AND id NOT IN (SELECT DISTINCT video_id FROM video_fingerprints)", "active").
 		Order("created_at ASC").
 		Limit(limit).
 		Find(&videos).Error

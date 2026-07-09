@@ -8,7 +8,7 @@ import (
 	"video-deduper/internal/models"
 )
 
-// GetHistory 获取扫描历史（占位实现）
+// GetHistory 获取扫描历史
 func (s *scanService) GetHistory(ctx context.Context) ([]models.ScanRecord, error) {
-	return []models.ScanRecord{}, nil
+	return s.scanRecordRepo.ListAll(ctx)
 }

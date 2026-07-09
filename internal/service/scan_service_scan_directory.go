@@ -29,6 +29,7 @@ func (s *scanService) ScanDirectory(ctx context.Context, path string, recursive 
 		Recursive: recursive,
 		Status:    "running",
 	}
+	_ = s.scanRecordRepo.Create(ctx, record)
 
 	for _, file := range videoFiles {
 		select {
@@ -90,5 +91,6 @@ func (s *scanService) ScanDirectory(ctx context.Context, path string, recursive 
 
 	record.VideoCount = processed
 	record.Status = "completed"
+	_ = s.scanRecordRepo.Update(ctx, record)
 	return nil
 }

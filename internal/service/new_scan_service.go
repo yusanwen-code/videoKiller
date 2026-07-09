@@ -11,11 +11,17 @@ import (
 func NewScanService(
 	videoRepo interfaces.VideoRepository,
 	fingerprintRepo interfaces.FingerprintRepository,
+	duplicateGroupRepo interfaces.DuplicateGroupRepository,
+	duplicateGroupItemRepo interfaces.DuplicateGroupItemRepository,
+	scanRecordRepo interfaces.ScanRecordRepository,
 	scanner interfaces.Scanner,
 ) interfaces.ScanService {
 	return &scanService{
-		videoRepo:       videoRepo,
-		fingerprintRepo: fingerprintRepo,
-		scanner:         scanner,
+		videoRepo:              videoRepo,
+		fingerprintRepo:        fingerprintRepo,
+		duplicateGroupRepo:     duplicateGroupRepo,
+		duplicateGroupItemRepo: duplicateGroupItemRepo,
+		scanRecordRepo:         scanRecordRepo,
+		scanner:                scanner,
 	}
 }

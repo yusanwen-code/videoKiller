@@ -14,4 +14,5 @@ var StorageProviderSet = wire.NewSet(
 	NewFingerprintRepository,
 	NewDuplicateGroupRepository,
 	NewDuplicateGroupItemRepository,
+	NewScanRecordRepository,
 )

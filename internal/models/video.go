@@ -18,6 +18,7 @@ type Video struct {
 	Bitrate   int64     `json:"bitrate"`
 	Codec     string    `gorm:"type:text" json:"codec"`
 	FPS       float64   `json:"fps"`
+	Status    string    `gorm:"type:text;not null;default:'active'" json:"status"`
 	CreatedAt time.Time `gorm:"autoCreateTime" json:"created_at"`
 	UpdatedAt time.Time `gorm:"autoUpdateTime" json:"updated_at"`
 }

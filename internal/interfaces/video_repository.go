@@ -16,8 +16,10 @@ type VideoRepository interface {
 	Update(ctx context.Context, video *models.Video) error
 	Delete(ctx context.Context, id int64) error
 	List(ctx context.Context, offset, limit int) ([]*models.Video, error)
+	FindDeleted(ctx context.Context) ([]*models.Video, error)
 	FindByDurationRange(ctx context.Context, min, max float64) ([]*models.Video, error)
 	FindDuplicateCandidates(ctx context.Context, video *models.Video) ([]*models.Video, error)
 	FindNeedFingerprint(ctx context.Context, limit int) ([]*models.Video, error)
 	Count(ctx context.Context) (int64, error)
+	SumFileSizeByStatus(ctx context.Context, status string) (int64, error)
 }

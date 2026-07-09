@@ -26,10 +26,11 @@ func InitializeApp() (*api.App, error) {
 	}
 	videoRepository := storage.NewVideoRepository(db)
 	fingerprintRepository := storage.NewFingerprintRepository(db)
-	interfacesScanner := scanner.NewScanner()
-	scanService := service.NewScanService(videoRepository, fingerprintRepository, interfacesScanner)
 	duplicateGroupRepository := storage.NewDuplicateGroupRepository(db)
 	duplicateGroupItemRepository := storage.NewDuplicateGroupItemRepository(db)
+	scanRecordRepository := storage.NewScanRecordRepository(db)
+	interfacesScanner := scanner.NewScanner()
+	scanService := service.NewScanService(videoRepository, fingerprintRepository, duplicateGroupRepository, duplicateGroupItemRepository, scanRecordRepository, interfacesScanner)
 	fingerprintGenerator := fingerprint.NewGenerator()
 	interfacesMatcher := matcher.NewMatcher()
 	dedupService := service.NewDedupService(videoRepository, fingerprintRepository, duplicateGroupRepository, duplicateGroupItemRepository, fingerprintGenerator, interfacesMatcher)

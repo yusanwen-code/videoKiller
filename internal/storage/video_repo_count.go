@@ -8,9 +8,9 @@ import (
 	"video-deduper/internal/models"
 )
 
-// Count 统计视频总数
+// Count 统计活跃视频总数
 func (r *videoRepository) Count(ctx context.Context) (int64, error) {
 	var count int64
-	err := r.db.WithContext(ctx).Model(&models.Video{}).Count(&count).Error
+	err := r.db.WithContext(ctx).Model(&models.Video{}).Where("status = ?", "active").Count(&count).Error
 	return count, err
 }

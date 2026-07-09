@@ -9,10 +9,13 @@ import (
 
 // scanService 扫描服务实现
 type scanService struct {
-	videoRepo       interfaces.VideoRepository
-	fingerprintRepo interfaces.FingerprintRepository
-	scanner         interfaces.Scanner
-	cancelFn        func()
+	videoRepo              interfaces.VideoRepository
+	fingerprintRepo        interfaces.FingerprintRepository
+	duplicateGroupRepo     interfaces.DuplicateGroupRepository
+	duplicateGroupItemRepo interfaces.DuplicateGroupItemRepository
+	scanRecordRepo         interfaces.ScanRecordRepository
+	scanner                interfaces.Scanner
+	cancelFn               func()
 }
 
 // 确保实现接口

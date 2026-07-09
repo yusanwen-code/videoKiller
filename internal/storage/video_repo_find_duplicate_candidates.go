@@ -17,8 +17,8 @@ func (r *videoRepository) FindDuplicateCandidates(ctx context.Context, video *mo
 
 	var videos []*models.Video
 	err := r.db.WithContext(ctx).
-		Where("id != ? AND file_size BETWEEN ? AND ? AND duration BETWEEN ? AND ?",
-			video.ID, sizeMin, sizeMax, durationMin, durationMax).
+		Where("id != ? AND status = ? AND file_size BETWEEN ? AND ? AND duration BETWEEN ? AND ?",
+			video.ID, "active", sizeMin, sizeMax, durationMin, durationMax).
 		Find(&videos).Error
 	return videos, err
 }

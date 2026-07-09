@@ -90,8 +90,9 @@ func TestEndToEndDuplicateDetection(t *testing.T) {
 	fpRepo := storage.NewFingerprintRepository(db)
 	groupRepo := storage.NewDuplicateGroupRepository(db)
 	groupItemRepo := storage.NewDuplicateGroupItemRepository(db)
+	scanRecordRepo := storage.NewScanRecordRepository(db)
 
-	scanSvc := NewScanService(videoRepo, fpRepo, &mockScanner{})
+	scanSvc := NewScanService(videoRepo, fpRepo, groupRepo, groupItemRepo, scanRecordRepo, &mockScanner{})
 	dedupSvc := NewDedupService(videoRepo, fpRepo, groupRepo, groupItemRepo, &mockGenerator{}, matcher.NewMatcher())
 	recSvc := NewRecommendService(groupRepo, groupItemRepo, videoRepo, recommender.NewRecommender())
 
