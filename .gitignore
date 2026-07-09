@@ -1,0 +1,67 @@
+# 个人 Vibe Coding / AI 助手配置
+.joycode/
+.claude/
+.cursor/
+.cursorrules
+
+# IDE / 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 环境变量与本地密钥
+.env
+.env.*
+!.env.example
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# Go 构建产物
+/bin/
+/video-deduper
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go 测试与覆盖率
+coverage.out
+coverage.html
+*.cover
+*.test
+
+# SQLite 数据库与个人数据
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+video-deduper.db
+
+# 应用运行时文件
+*.log
+logs/
+.video-deduper-trash/
+
+# 临时文件
+tmp/
+temp/
+.tmp/
+.cache/
+
+# 前端依赖与构建产物（保险起见也在根目录忽略）
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/src/lib/wailsjs/
+
+# Wails 构建输出
+build/
+
+# 本地配置文件
+*.local
+CLAUDE.zh.md
+CLAUDE.md

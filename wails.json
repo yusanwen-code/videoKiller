@@ -1,0 +1,23 @@
+{
+  "$schema": "https://wails.io/schemas/config.v3.json",
+  "name": "VideoDeduper",
+  "outputfilename": "video-deduper",
+  "frontend": {
+    "dir": "./frontend",
+    "dev": {
+      "command": "npm run dev",
+      "url": "http://localhost:34115"
+    },
+    "build": "npm run build"
+  },
+  "wailsjsdir": "./frontend/src/lib/wailsjs",
+  "author": {
+    "name": "VideoDeduper Team"
+  },
+  "info": {
+    "companyName": "VideoDeduper",
+    "productName": "Video Deduper",
+    "productVersion": "0.1.0",
+    "copyright": "Copyright © 2026"
+  }
+}
