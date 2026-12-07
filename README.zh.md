@@ -52,7 +52,13 @@ brew install ffmpeg
 
 ## 开发
 
-开发时可以前后端分别运行：
+首次克隆仓库后，先安装前端依赖并构建资源。Go 应用会嵌入 `frontend/dist`，下方的 Go 测试也需要准备好这个目录。
+
+```bash
+(cd frontend && npm ci && npm run build)
+```
+
+然后在两个终端分别启动前端开发服务器和桌面应用：
 
 ```bash
 # 终端 1 — 前端开发服务器
@@ -63,7 +69,7 @@ brew install ffmpeg
 ./dev-backend.sh
 ```
 
-注意：直接在浏览器中打开前端开发服务器时，Wails Go 绑定不可用。
+Vite 开发服务器可在浏览器中预览界面，此时 Wails Go 绑定不可用。要在桌面应用中验证前端改动，请运行 `(cd frontend && npm run build)`，再重启 `./dev-backend.sh`。
 
 ### 常用命令
 

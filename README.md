@@ -52,7 +52,13 @@ The compiled binary is written to `bin/video-deduper`.
 
 ## Development
 
-Run the frontend and backend separately during development:
+On a fresh checkout, install the frontend dependencies and build the assets once. The Go app embeds `frontend/dist`, so this also prepares the checkout for the Go tests below.
+
+```bash
+(cd frontend && npm ci && npm run build)
+```
+
+Then run the frontend dev server and the desktop app in separate terminals:
 
 ```bash
 # Terminal 1 — frontend dev server
@@ -63,7 +69,7 @@ Run the frontend and backend separately during development:
 ./dev-backend.sh
 ```
 
-Note: Wails Go bindings are not available when opening the frontend dev server directly in a browser.
+The Vite server previews the UI in a browser without Wails Go bindings. To test changes inside the desktop app, rebuild the frontend with `(cd frontend && npm run build)` and restart `./dev-backend.sh`.
 
 ### Useful commands
 
